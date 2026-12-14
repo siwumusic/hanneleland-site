@@ -1,0 +1,10 @@
+/press/*
+  X-Robots-Tag: noindex, nofollow
+/press
+  X-Robots-Tag: noindex, nofollow
+/epk/*
+  X-Robots-Tag: noindex, nofollow
+/epk
+  X-Robots-Tag: noindex, nofollow
+/thanks/*
+  X-Robots-Tag: noindex
