@@ -221,3 +221,17 @@ a{color:var(--paper)}a:hover{color:var(--pink-hi)}
 .gallery4,.press-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .brixton img{aspect-ratio:16/10}
 }
+
+/* ERAPAGES */
+a.era{color:inherit;text-decoration:none;display:block}a.era:hover .n{color:var(--pink,#E8196B)}
+.era-hero{position:relative;min-height:440px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.12)}
+.era-hero img{position:absolute;right:0;top:0;width:56%;height:100%;object-fit:cover;object-position:50% 25%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.era-hero-copy{position:relative;width:100%;padding-top:120px;padding-bottom:48px}.era-hero-copy .lede{max-width:460px;font-size:18px;line-height:1.5}
+.era-hero h1{font-size:clamp(44px,7vw,88px);line-height:.95;margin:8px 0 16px;max-width:560px}
+.era-body{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}.era-story p{font-size:17px;line-height:1.65;margin:0 0 16px}
+.era-facts h2{font-family:var(--display);text-transform:uppercase;font-size:22px;margin:0 0 12px}.era-facts ul{list-style:none;margin:0;padding:0}
+.era-facts li{padding:10px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px}.era-facts li span{display:block;color:var(--muted);font-size:13px}
+.era-videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:20px}.era-videos figure{margin:0}.era-videos figcaption{margin-top:8px;color:var(--muted);font-size:14px}
+.era-gallery{columns:3 260px;column-gap:12px;margin-top:20px}.era-gallery a{display:block;margin-bottom:12px;break-inside:avoid}.era-gallery img{width:100%;display:block}
+.era-pn{display:flex;justify-content:space-between;gap:12px;padding-top:24px;padding-bottom:64px}.era-pn a{color:inherit;font-weight:600}
+@media(max-width:760px){.era-hero{min-height:0;display:block}.era-hero img{position:relative;width:100%;height:340px;-webkit-mask-image:linear-gradient(0deg,transparent,#000 40%);mask-image:linear-gradient(0deg,transparent,#000 40%)}.era-hero-copy{padding-top:0;margin-top:-60px}.era-body{grid-template-columns:1fr;gap:24px}}
