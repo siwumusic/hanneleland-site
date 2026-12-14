@@ -1,0 +1,53 @@
+// Mobile menu
+(function () {
+  var nav = document.querySelector('.nav');
+  var btn = document.querySelector('.menu-btn');
+  if (nav && btn) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('.nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
+    });
+  }
+})();
+
+// YouTube: load the player only when clicked (no tracking before that)
+document.querySelectorAll('.yt[data-id]').forEach(function (el) {
+  el.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + el.dataset.id + '?autoplay=1&rel=0';
+    f.title = el.getAttribute('aria-label') || 'Video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture';
+    f.allowFullscreen = true;
+    el.innerHTML = '';
+    el.appendChild(f);
+  }, { once: true });
+});
+
+// The surprise: a handwritten note appears after a while
+(function () {
+  var note = document.getElementById('hl-note');
+  var modal = document.getElementById('hl-modal');
+  if (!note || !modal) return;
+  var delay = parseInt(note.dataset.delay || '15', 10) * 1000;
+  if (location.hash === '#psst') delay = 0;
+  setTimeout(function () { note.hidden = false; }, delay);
+  var lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    var c = modal.querySelector('.close'); if (c) c.focus();
+    var v = modal.querySelector('video'); if (v) { try { v.play(); } catch (e) {} }
+  }
+  function close() {
+    modal.hidden = true;
+    var v = modal.querySelector('video'); if (v) v.pause();
+    if (lastFocus) lastFocus.focus();
+  }
+  note.addEventListener('click', open);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  modal.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+})();

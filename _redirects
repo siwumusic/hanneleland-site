@@ -1,0 +1,14 @@
+# Old Wix addresses -> new site
+/music              /#music                           301
+/video              /#video                           301
+/tour               /#live                            301
+/contact            /press/#contact                   301
+/subscribe          /#join                            301
+/sayitoncemore      /press/say-it-once-more/          301
+/idontfeelathing    /press/i-dont-feel-a-thing/       301
+/call-you-mine      /press/call-you-mine/             301
+/sail-away          /press/sail-away/                 301
+/silent-night       /press/                           301
+/this-time-of-year  /press/                           301
+/can-t-get-you-out-of-my-head  /press/                301
+/fullscreen-page    /                                 301
