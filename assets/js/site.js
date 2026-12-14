@@ -51,3 +51,18 @@ document.querySelectorAll('.yt[data-id]').forEach(function (el) {
   modal.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', close); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
 })();
+
+// Spotify: load the embedded player only when clicked
+document.querySelectorAll('.sp-play[data-sp]').forEach(function (el) {
+  el.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://open.spotify.com/embed/' + el.dataset.sp + '?utm_source=generator&theme=0';
+    f.title = el.getAttribute('aria-label') || 'Spotify player';
+    f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    f.loading = 'lazy';
+    var w = document.createElement('div');
+    w.className = 'sp-frame';
+    w.appendChild(f);
+    el.replaceWith(w);
+  }, { once: true });
+});
