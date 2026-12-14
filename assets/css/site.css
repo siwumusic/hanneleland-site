@@ -70,7 +70,8 @@ a{color:var(--paper)}a:hover{color:var(--pink-hi)}
 .live-foot{border-top:1px solid rgba(244,239,234,.25);padding-top:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .live-foot p{margin:0;font-size:20px;max-width:760px}
 
-.eras{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.eras{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.era{flex:0 0 220px;scroll-snap-align:start}
 .era img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--slot)}
 .era .n{margin:12px 0 0;font-family:var(--display);font-size:26px;line-height:1.1;text-transform:uppercase}
 .era .y{margin:4px 0 0;color:var(--muted);font-size:14px}
