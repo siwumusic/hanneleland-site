@@ -147,7 +147,7 @@ a{color:var(--paper)}a:hover{color:var(--pink-hi)}
 .nav.open .nav-links{display:flex;position:absolute;top:76px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:0;background:var(--ink);border-radius:16px;padding:8px 0;box-shadow:0 12px 32px rgba(0,0,0,.5)}
 .nav.open .nav-links a{padding:14px 20px}
 .nav.open .nav-links .btn{margin:8px 16px}
-.hero>img{object-position:40% 25%}.hero-copy{padding:120px 20px 40px}.hero .lede{font-size:17px}
+.hero{min-height:0}.hero>img{position:relative;inset:auto;height:500px;object-position:72% 30%}.hero .nav{position:absolute;top:0;left:0;right:0;z-index:3}.hero::after{background:linear-gradient(180deg,rgba(14,12,13,.55) 0%,rgba(14,12,13,0) 18%,rgba(14,12,13,0) 38%,var(--ink) 58%)}.hero-copy{margin-top:-110px;padding:0 20px 40px}.hero .lede{font-size:17px}
 .actions .btn{flex:1 1 100%}
 .section{padding:56px 0 48px}.h2{font-size:40px}
 .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
