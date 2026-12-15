@@ -240,7 +240,7 @@ a.era{color:inherit;text-decoration:none;display:block}a.era:hover .n{color:var(
 .sp-txt{display:flex;flex-direction:column;gap:2px}.sp-k{color:var(--pink);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .sp-t{font-family:var(--display);font-size:28px;text-transform:uppercase;line-height:1.05}.sp-s{color:var(--muted);font-size:13px}
 .sp-frame{max-width:560px;margin:0 0 32px}.sp-frame iframe{width:100%;height:152px;border:0;border-radius:12px;display:block}
-@font-face{font-family:Shrikhand;src:url(/assets/fonts/shrikhand.woff2) format("woff2");font-weight:400;font-display:swap}
-.logo{font-family:Shrikhand,cursive;font-size:40px;letter-spacing:0;line-height:1;text-transform:none}.footer .logo{font-size:36px}@media(max-width:760px){.logo{font-size:30px}.footer .logo{font-size:30px}}
+@font-face{font-family:"Bowlby One";src:url(/assets/fonts/bowlby-one.woff2) format("woff2");font-weight:400;font-display:swap}
+.logo{font-family:"Bowlby One",sans-serif;font-size:32px;letter-spacing:.01em;line-height:1;text-transform:uppercase}.footer .logo{font-size:28px}@media(max-width:760px){.logo{font-size:22px}.footer .logo{font-size:22px}}
 .era-pn{display:flex;justify-content:space-between;gap:12px;padding-top:24px;padding-bottom:64px}.era-pn a{color:inherit;font-weight:600}
 @media(max-width:760px){.era-hero{min-height:0;display:block}.era-hero img{position:relative;width:100%;height:340px;-webkit-mask-image:linear-gradient(0deg,transparent,#000 40%);mask-image:linear-gradient(0deg,transparent,#000 40%)}.era-hero-copy{padding-top:0;margin-top:-60px}.era-body{grid-template-columns:1fr;gap:24px}}
