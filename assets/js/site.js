@@ -66,3 +66,6 @@ document.querySelectorAll('.sp-play[data-sp]').forEach(function (el) {
     el.replaceWith(w);
   }, { once: true });
 });
+/* pause secret video when the modal closes */
+(function(){var m=document.getElementById('hl-modal');if(!m)return;var v=m.querySelector('video');if(!v)return;
+new MutationObserver(function(){if(m.hidden){v.pause();}else{try{v.play();}catch(e){}}}).observe(m,{attributes:true,attributeFilter:['hidden']});})();
