@@ -70,3 +70,8 @@ document.querySelectorAll('.sp-play[data-sp]').forEach(function (el) {
 (function(){var m=document.getElementById('hl-modal');if(!m)return;
 new MutationObserver(function(){var f=m.querySelector('iframe[data-src]');if(!m.hidden&&f&&!f.src){f.src=f.getAttribute('data-src');}
 var v=m.querySelector('video');if(v){if(m.hidden)v.pause();}}).observe(m,{attributes:true,attributeFilter:['hidden']});})();
+/* Christmas stripe: shows until data-until (Oslo), can be closed */
+(function(){var x=document.getElementById('xmas');if(!x)return;
+var until=new Date(x.getAttribute('data-until')+'T00:00:00+01:00');if(new Date()>=until)return;
+try{if(localStorage.getItem('hl-xmas-closed')==='1')return;}catch(e){}
+x.hidden=false;var b=x.querySelector('.xclose');if(b)b.addEventListener('click',function(){x.hidden=true;try{localStorage.setItem('hl-xmas-closed','1');}catch(e){}});})();
