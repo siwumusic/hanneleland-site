@@ -66,6 +66,7 @@ document.querySelectorAll('.sp-play[data-sp]').forEach(function (el) {
     el.replaceWith(w);
   }, { once: true });
 });
-/* pause secret video when the modal closes */
-(function(){var m=document.getElementById('hl-modal');if(!m)return;var v=m.querySelector('video');if(!v)return;
-new MutationObserver(function(){if(m.hidden){v.pause();}else{try{v.play();}catch(e){}}}).observe(m,{attributes:true,attributeFilter:['hidden']});})();
+/* secret modal: load embed on open, pause video on close */
+(function(){var m=document.getElementById('hl-modal');if(!m)return;
+new MutationObserver(function(){var f=m.querySelector('iframe[data-src]');if(!m.hidden&&f&&!f.src){f.src=f.getAttribute('data-src');}
+var v=m.querySelector('video');if(v){if(m.hidden)v.pause();}}).observe(m,{attributes:true,attributeFilter:['hidden']});})();
