@@ -9,4 +9,4 @@ Static site for Norwegian pop artist Hanne Leland. Hosted on Netlify (publish di
 - `_redirects` – old Wix addresses to new pages
 - `assets/` – CSS, JS and images
 
-To do before launch: Hanne's letter (index.html, "A letter from Hanne") and the secret video (index.html, `#hl-modal`).
+To do before launch: the secret video (index.html, `#hl-modal`).
