@@ -3,6 +3,31 @@ function hlPing(n) {
   try { if (localStorage.getItem('hl_team') === '1') return; } catch (e) {}
   try { fetch('/e/' + n + '/', { cache: 'no-store', keepalive: true, credentials: 'omit' }); } catch (e) {}
 }
+// Real people only: a page counts when it has been visible for 3 s (bots don't run this).
+// One "dag" signal per browser per day (unique people), one "ny" the first time ever.
+(function () {
+  var p = location.pathname.replace(/index\.html$/, '');
+  var key = p === '/' ? 'forside'
+    : (p.match(/^\/eras\/([a-z0-9-]+)\/?$/) || [])[1] ? 'era-' + p.match(/^\/eras\/([a-z0-9-]+)/)[1]
+    : (p.match(/^\/press\/([a-z0-9-]+)\/?$/) || [])[1] ? 'press-' + p.match(/^\/press\/([a-z0-9-]+)/)[1]
+    : /^\/press\/?$/.test(p) ? 'press'
+    : /^\/epk\/?$/.test(p) ? 'epk'
+    : /^\/thanks\/?$/.test(p) ? 'takk' : null;
+  if (!key) return;
+  var done = false, t = null;
+  function count() {
+    if (done) return; done = true;
+    hlPing('se-' + key);
+    try {
+      var d = new Date(), today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+      if (localStorage.getItem('hl_d') !== today) { localStorage.setItem('hl_d', today); hlPing('dag'); }
+      if (!localStorage.getItem('hl_p')) { localStorage.setItem('hl_p', '1'); hlPing('ny'); }
+    } catch (e) {}
+  }
+  function arm() { if (!done && document.visibilityState === 'visible' && !t) t = setTimeout(count, 3000); }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'visible' && t) { clearTimeout(t); t = null; } arm(); });
+  arm();
+})();
 // Press/EPK: a person who stays 10 s with the page visible has read it
 (function () {
   var m = location.pathname.match(/^\/(press|epk)(?:\/([a-z0-9-]+))?\/?$/);
