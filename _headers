@@ -8,3 +8,6 @@
   X-Robots-Tag: noindex, nofollow
 /thanks/*
   X-Robots-Tag: noindex
+/e/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

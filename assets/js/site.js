@@ -1,3 +1,20 @@
+// Quiet signals for stats: counted in Netlify as /e/<name>/. Skipped for the team (?team=1).
+function hlPing(n) {
+  try { if (localStorage.getItem('hl_team') === '1') return; } catch (e) {}
+  try { fetch('/e/' + n + '/', { cache: 'no-store', keepalive: true, credentials: 'omit' }); } catch (e) {}
+}
+// Press/EPK: a person who stays 10 s with the page visible has read it
+(function () {
+  var m = location.pathname.match(/^\/(press|epk)(?:\/([a-z0-9-]+))?\/?$/);
+  if (!m) return;
+  var name = 'les-' + (m[2] || m[1]);
+  var t = null;
+  function arm() { if (document.visibilityState === 'visible' && !t) t = setTimeout(function () { hlPing(name); }, 10000); }
+  function disarm() { if (document.visibilityState !== 'visible' && t) { clearTimeout(t); t = null; } }
+  document.addEventListener('visibilitychange', function () { disarm(); arm(); });
+  arm();
+})();
+
 // Mobile menu
 (function () {
   var nav = document.querySelector('.nav');
@@ -33,7 +50,7 @@ document.querySelectorAll('.yt[data-id]').forEach(function (el) {
   if (!note || !modal) return;
   var delay = parseInt(note.dataset.delay || '15', 10) * 1000;
   if (location.hash === '#psst') delay = 0;
-  setTimeout(function () { note.hidden = false; }, delay);
+  setTimeout(function () { note.hidden = false; if (document.visibilityState === 'visible' && location.hash !== '#psst') hlPing('lapp-vist'); }, delay);
   var lastFocus = null;
   function open() {
     lastFocus = document.activeElement;
@@ -46,7 +63,7 @@ document.querySelectorAll('.yt[data-id]').forEach(function (el) {
     var v = modal.querySelector('video'); if (v) v.pause();
     if (lastFocus) lastFocus.focus();
   }
-  note.addEventListener('click', open);
+  note.addEventListener('click', function () { hlPing('lapp-apnet'); open(); });
   modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
   modal.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', close); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
