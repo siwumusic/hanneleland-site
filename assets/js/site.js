@@ -24,6 +24,11 @@ function hlPing(n) {
   function count() {
     if (done) return; done = true;
     hlPing('se-' + key);
+    // Pitch tracking: ?ref=<name> on any link (e.g. ?ref=nrk-p1). Counted once per browser per ref and page.
+    try {
+      var q = new URLSearchParams(location.search), r = (q.get('ref') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+      if (r && !localStorage.getItem('hl_r_' + r + '_' + key)) { localStorage.setItem('hl_r_' + r + '_' + key, '1'); hlPing('ref/' + r + '/' + key); }
+    } catch (e) {}
     try {
       var d = new Date(), today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
       if (localStorage.getItem('hl_d') !== today) { localStorage.setItem('hl_d', today); hlPing('dag'); }
