@@ -1,3 +1,9 @@
+// Team-only links (Press/EPK): the address is only put in for the team, so robots never see it
+(function () {
+  var team = false; try { team = localStorage.getItem('hl_team') === '1'; } catch (e) {}
+  if (!team) return;
+  document.querySelectorAll('a[data-team-href]').forEach(function (a) { a.setAttribute('href', a.getAttribute('data-team-href')); });
+})();
 // Quiet signals for stats: counted in Netlify as /e/<name>/. Skipped for the team (?team=1).
 function hlPing(n) {
   try { if (localStorage.getItem('hl_team') === '1') return; } catch (e) {}
