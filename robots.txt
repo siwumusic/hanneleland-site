@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /e/
-Disallow: /press/
-Disallow: /epk/
-Disallow: /thanks/
 Sitemap: https://hanneleland.com/sitemap.xml
