@@ -84,9 +84,15 @@ document.querySelectorAll('.yt[data-id]').forEach(function (el) {
   var note = document.getElementById('hl-note');
   var modal = document.getElementById('hl-modal');
   if (!note || !modal) return;
-  var delay = parseInt(note.dataset.delay || '15', 10) * 1000;
+  var delay = parseInt(note.dataset.delay || '7', 10) * 1000;
   if (location.hash === '#psst') delay = 0;
-  setTimeout(function () { note.hidden = false; if (document.visibilityState === 'visible' && location.hash !== '#psst') hlPing('lapp-vist'); }, delay);
+  var wigT = null;
+  function wiggle() { if (note.hidden) return; note.classList.remove('wig'); void note.offsetWidth; note.classList.add('wig'); }
+  setTimeout(function () {
+    note.hidden = false; if (document.visibilityState === 'visible' && location.hash !== '#psst') hlPing('lapp-vist');
+    setTimeout(function () { wiggle(); wigT = setInterval(wiggle, 11000); }, 1600);
+  }, delay);
+  note.addEventListener('animationend', function (e) { if (e.animationName === 'hlnote') note.classList.add('done'); if (e.animationName === 'hlwig') note.classList.remove('wig'); });
   var lastFocus = null;
   function open() {
     lastFocus = document.activeElement;
@@ -99,7 +105,7 @@ document.querySelectorAll('.yt[data-id]').forEach(function (el) {
     var v = modal.querySelector('video'); if (v) v.pause();
     if (lastFocus) lastFocus.focus();
   }
-  note.addEventListener('click', function () { hlPing('lapp-apnet'); open(); });
+  note.addEventListener('click', function () { if (wigT) { clearInterval(wigT); wigT = null; } hlPing('lapp-apnet'); open(); });
   modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
   modal.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', close); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });

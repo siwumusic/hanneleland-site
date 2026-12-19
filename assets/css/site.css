@@ -256,3 +256,9 @@ body.has-xmas .hero .nav{top:30px}
 /* /XMAS */
 .era-pn{display:flex;justify-content:space-between;gap:12px;padding-top:24px;padding-bottom:64px}.era-pn a{color:inherit;font-weight:600}
 @media(max-width:760px){.era-hero{min-height:0;display:block}.era-hero img{position:relative;width:100%;height:340px;-webkit-mask-image:linear-gradient(0deg,transparent,#000 40%);mask-image:linear-gradient(0deg,transparent,#000 40%)}.era-hero-copy{padding-top:0;margin-top:-60px}.era-body{grid-template-columns:1fr;gap:24px}}
+
+/* NOTE WIGGLE */
+.hl-note.done{animation:none}
+.hl-note.wig{animation:hlwig .9s ease-in-out}
+@keyframes hlwig{0%,100%{transform:rotate(-3deg)}20%{transform:rotate(-7deg) translateY(-3px)}40%{transform:rotate(1deg) translateY(-3px)}60%{transform:rotate(-5deg)}80%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.hl-note.wig{animation:none}}
