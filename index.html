@@ -114,11 +114,12 @@
 <p>Private pre-listens before release day, first access to tickets and a letter from Hanne now and then.</p>
 </div>
 <div class="gap"></div>
-<form name="inner-circle" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+<form name="inner-circle" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
 <input type="hidden" name="form-name" value="inner-circle">
 <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
 <label>Email <input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
 <label>Country <select name="country" required><option>Norway</option><option>Sweden</option><option>Denmark</option><option>Finland</option><option>United Kingdom</option><option>Ireland</option><option>Germany</option><option>Netherlands</option><option>United States</option><option>Canada</option><option>Australia</option><option>Other</option></select></label>
+<div class="captcha" data-netlify-recaptcha="true"></div>
 <button type="submit" class="btn btn-dark">Sign me up</button>
 <p class="fine">We only use your email to write to you about Hanne's music. Unsubscribe any time.</p>
 </form>
