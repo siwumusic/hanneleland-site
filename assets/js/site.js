@@ -51,6 +51,16 @@ function hlPing(n) {
   arm();
 })();
 
+// Dated letters from Hanne: show the one whose window includes now (data-from / data-until, ISO with offset)
+(function () {
+  var now = Date.now();
+  document.querySelectorAll('.letter-v').forEach(function (el) {
+    var f = el.getAttribute('data-from'), u = el.getAttribute('data-until');
+    var ok = (!f || now >= Date.parse(f)) && (!u || now < Date.parse(u));
+    el.hidden = !ok;
+  });
+})();
+
 // Mobile menu
 (function () {
   var nav = document.querySelector('.nav');
