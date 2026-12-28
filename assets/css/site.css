@@ -270,6 +270,8 @@ body.has-xmas .hero .nav{top:30px}
 .ic-err{font-size:14px;color:#FFD6E4}.ic-err a{color:#fff}
 .join .ic-err{color:#fff}
 .modal .box{gap:16px}
+.modal .box>*{flex-shrink:0}
+.modal .media{min-height:120px}
 .modal .media .yt{position:absolute;inset:0;width:100%;height:100%}
 .ic-wrap{border-top:1px solid rgba(244,239,234,.14);padding-top:18px}
 .ic-form.ic-inline{display:flex;flex-direction:column;gap:10px}.ic-form[hidden],.ic-done[hidden]{display:none}
