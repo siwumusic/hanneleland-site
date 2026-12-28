@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Inner circle – form definition</title>
+</head>
+<body>
+<!-- Netlify Forms reads this definition at deploy time. The real forms on the front page post here from site.js. -->
+<form name="inner-circle" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="inner-circle">
+<p><label>Leave this empty <input name="bot-field"></label></p>
+<p><label>Email <input type="email" name="email"></label></p>
+<p><label>Country <input name="country"></label></p>
+<p><label>Source <input name="source"></label></p>
+<p><label>Language <input name="lang"></label></p>
+<button type="submit">Sign me up</button>
+</form>
+</body>
+</html>

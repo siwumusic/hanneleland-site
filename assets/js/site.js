@@ -67,7 +67,7 @@ function hlPing(n) {
 })();
 
 // YouTube: load the player only when clicked (no tracking before that)
-document.querySelectorAll('.yt[data-id]').forEach(function (el) {
+function bindYt(el) {
   el.addEventListener('click', function () {
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + el.dataset.id + '?autoplay=1&rel=0';
@@ -77,23 +77,36 @@ document.querySelectorAll('.yt[data-id]').forEach(function (el) {
     el.innerHTML = '';
     el.appendChild(f);
   }, { once: true });
-});
+}
+document.querySelectorAll('.yt[data-id]').forEach(bindYt);
 
-// The surprise: a handwritten note appears after a while
+// The surprise: a handwritten note. It appears after a few seconds, when the reader scrolls
+// past the letter, or when the mouse heads for the tab bar – whichever comes first.
 (function () {
   var note = document.getElementById('hl-note');
   var modal = document.getElementById('hl-modal');
   if (!note || !modal) return;
   var delay = parseInt(note.dataset.delay || '7', 10) * 1000;
   if (location.hash === '#psst') delay = 0;
-  var wigT = null;
+  var wigT = null, shown = false;
   function wiggle() { if (note.hidden) return; note.classList.remove('wig'); void note.offsetWidth; note.classList.add('wig'); }
-  setTimeout(function () {
+  function show(how) {
+    if (shown) { if (how === 'exit') wiggle(); return; }
+    shown = true;
     note.hidden = false; if (document.visibilityState === 'visible' && location.hash !== '#psst') hlPing('lapp-vist');
-    setTimeout(function () { wiggle(); wigT = setInterval(wiggle, 11000); }, 1600);
-  }, delay);
+    setTimeout(function () { wiggle(); wigT = setInterval(wiggle, 11000); }, how === 'exit' ? 300 : 1600);
+  }
+  setTimeout(function () { show('tid'); }, delay);
+  // Trigger 2: the letter from Hanne comes into view
+  var letter = document.querySelector('.letter');
+  if (letter && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { show('brev'); io.disconnect(); } }); }, { threshold: 0.35 });
+    io.observe(letter);
+  }
+  // Trigger 3 (desktop): the mouse leaves through the top of the window
+  document.addEventListener('mouseout', function (e) { if (!e.relatedTarget && e.clientY <= 0) show('exit'); });
   note.addEventListener('animationend', function (e) { if (e.animationName === 'hlnote') note.classList.add('done'); if (e.animationName === 'hlwig') note.classList.remove('wig'); });
-  var lastFocus = null;
+  var lastFocus = null, ytHome = null;
   function open() {
     lastFocus = document.activeElement;
     modal.hidden = false;
@@ -103,12 +116,63 @@ document.querySelectorAll('.yt[data-id]').forEach(function (el) {
   function close() {
     modal.hidden = true;
     var v = modal.querySelector('video'); if (v) v.pause();
+    // Stop a YouTube player that was started inside the note: put the thumbnail back
+    var y = modal.querySelector('.yt');
+    if (y && y.querySelector('iframe') && ytHome) { var n = ytHome.cloneNode(true); y.replaceWith(n); bindYt(n); }
     if (lastFocus) lastFocus.focus();
   }
+  var y0 = modal.querySelector('.yt'); if (y0) ytHome = y0.cloneNode(true);
   note.addEventListener('click', function () { if (wigT) { clearInterval(wigT); wigT = null; } hlPing('lapp-apnet'); open(); });
   modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
   modal.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', close); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+  // Already in the inner circle (signed up in this browser): show the thank-you state instead of the form
+  try { if (localStorage.getItem('hl_ic') === '1') { var f = modal.querySelector('.ic-form'), d = modal.querySelector('.ic-done'); if (f && d) { f.hidden = true; d.hidden = false; } } } catch (e) {}
+  var em = modal.querySelector('.ic-form input[type=email]'); var pinged = false;
+  if (em) em.addEventListener('focus', function () { if (!pinged) { pinged = true; hlPing('lapp-skjema'); } });
+})();
+
+// Inner circle signup: the forms post to Netlify Forms from here (form definition in /forms/inner-circle/).
+// Robots that only read the HTML never see the form name, so they cannot post to it.
+(function () {
+  var forms = document.querySelectorAll('form[data-ic]');
+  if (!forms.length) return;
+  var t0 = Date.now();
+  var lang = ''; try { lang = (navigator.language || '').slice(0, 12); } catch (e) {}
+  forms.forEach(function (f) {
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var err = f.querySelector('.ic-err'); if (err) err.hidden = true;
+      var hp = f.querySelector('[name=bot-field]');
+      if ((hp && hp.value) || Date.now() - t0 < 2500) return; // filled honeypot or inhumanly fast: drop quietly
+      var email = (f.querySelector('[name=email]') || {}).value || '';
+      var ctry = (f.querySelector('[name=country]') || {}).value || '';
+      var src = f.getAttribute('data-ic') || 'site';
+      var btn = f.querySelector('button[type=submit]'); var txt = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'One moment…'; }
+      var body = new URLSearchParams({ 'form-name': 'inner-circle', 'bot-field': '', email: email, country: ctry, source: src, lang: lang }).toString();
+      fetch('/forms/inner-circle/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r; })
+        .then(function () {
+          try { localStorage.setItem('hl_ic', '1'); } catch (e) {}
+          if (src === 'lapp') {
+            hlPing('lapp-pamelding'); hlPing('se-takk');
+            var d = f.parentNode.querySelector('.ic-done'); f.hidden = true; if (d) d.hidden = false;
+            var mf = document.querySelector('form[data-ic=site]'); if (mf) { var md = mf.querySelector('button[type=submit]'); if (md) md.textContent = "You're in ♡"; }
+          } else {
+            hlPing('join-pamelding');
+            location.href = '/thanks/';
+          }
+        })
+        .catch(function () { if (btn) { btn.disabled = false; btn.textContent = txt; } if (err) err.hidden = false; });
+    });
+  });
+  // Funnel signal: the signup section came into view (once per page view)
+  var join = document.getElementById('join');
+  if (join && 'IntersectionObserver' in window) {
+    var jo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { hlPing('join-synlig'); jo.disconnect(); } }); }, { threshold: 0.3 });
+    jo.observe(join);
+  }
 })();
 
 // Spotify: load the embedded player only when clicked

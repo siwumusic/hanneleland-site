@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0E0C0D">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=1797537467">
+<link rel="stylesheet" href="/assets/css/site.css?v=1798477568">
 <script>try{var q=new URLSearchParams(location.search).get('team');if(q==='1')localStorage.setItem('hl_team','1');if(q==='0')localStorage.removeItem('hl_team');if(localStorage.getItem('hl_team')==='1')document.documentElement.classList.add('is-team')}catch(e){}</script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/img/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
@@ -111,17 +111,17 @@
 <section id="join" class="join"><div class="wrap inner">
 <div>
 <h2 class="h-display">Join the inner circle</h2>
-<p>Private pre-listens before release day, first access to tickets and a letter from Hanne now and then.</p>
+<p>Every new song before release day, tickets before they go on sale, and a letter from Hanne now and then.</p>
+<p class="join-next"><strong>Next up:</strong> the first listen of the songs Hanne is writing right now – inner circle first, before it's anywhere else.</p>
 </div>
 <div class="gap"></div>
-<form name="inner-circle" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
-<input type="hidden" name="form-name" value="inner-circle">
-<p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+<form class="ic-form" data-ic="site" method="POST" action="/thanks/" autocomplete="on">
+<p class="hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <label>Email <input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
-<label>Country <select name="country" required><option>Norway</option><option>Sweden</option><option>Denmark</option><option>Finland</option><option>United Kingdom</option><option>Ireland</option><option>Germany</option><option>Netherlands</option><option>United States</option><option>Canada</option><option>Australia</option><option>Other</option></select></label>
-<div class="captcha" data-netlify-recaptcha="true"></div>
+<label><span>Country <span class="opt">(optional)</span></span> <select name="country"><option value="">–</option><option>Norway</option><option>Sweden</option><option>Denmark</option><option>Finland</option><option>United Kingdom</option><option>Ireland</option><option>Germany</option><option>Netherlands</option><option>United States</option><option>Canada</option><option>Australia</option><option>Other</option></select></label>
 <button type="submit" class="btn btn-dark">Sign me up</button>
 <p class="fine">We only use your email to write to you about Hanne's music. Unsubscribe any time.</p>
+<p class="ic-err" hidden>That didn't go through. Please try again, or write to <a href="mailto:bjornar@siwu.no">bjornar@siwu.no</a>.</p>
 </form>
 </div></section>
 </main>
@@ -137,20 +137,33 @@
 </div>
 </div>
 </footer>
-<button type="button" id="hl-note" class="hl-note" data-delay="7" hidden aria-label="A handwritten note from Hanne: Psst, I made you something. Open it">
-<span class="tape" aria-hidden="true"></span><span class="l1">Psst&hellip; I made you something &#9825;</span><span class="l2"><img src="/assets/img/signature.png" alt="Hanne" style="display:inline-block;height:46px;width:auto;max-width:none;aspect-ratio:auto;margin-top:-4px"></span>
+<button type="button" id="hl-note" class="hl-note" data-delay="7" hidden aria-label="A handwritten note from Hanne: Psst, the song that changed everything. Open it">
+<span class="tape" aria-hidden="true"></span><span class="l1">Psst&hellip; the song that changed everything &#9825;</span><span class="l2"><img src="/assets/img/signature.png" alt="Hanne" style="display:inline-block;height:46px;width:auto;max-width:none;aspect-ratio:auto;margin-top:-4px"></span>
 </button>
 <div id="hl-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="hl-modal-title">
 <div class="box">
 <div class="top"><p class="eyebrow" style="margin:0">You stayed</p>
 <button type="button" class="close" data-close aria-label="Close"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="#F4EFEA" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
-<h3 id="hl-modal-title">My secret Christmas playlist</h3>
-<p>All my Christmas songs in one place – my little gift to you for staying. Have a magical Christmas &lt;3</p>
-<div class="media" style="aspect-ratio:auto;height:352px;background:transparent"><iframe data-src="https://open.spotify.com/embed/playlist/3AiUy7imtlYGYvSst1AYG4?utm_source=generator&amp;theme=0" title="Hanne's secret Christmas playlist on Spotify" width="100%" height="352" style="border:0;border-radius:12px;width:100%;height:352px" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
-<img src="/assets/img/signature-light.png" alt="Hanne" style="height:64px;width:auto;max-width:none;aspect-ratio:auto;align-self:flex-start">
-<a href="/#join" class="btn btn-pink" data-close style="align-self:flex-start">Join the inner circle</a>
+<h3 id="hl-modal-title">The song that changed everything</h3>
+<p>I wrote &ldquo;Stay&rdquo; in 2018. It found more people than anything else I've made &ndash; over four million of them on YouTube, most of them far from Norway. If you're new here, start with this one.</p>
+<img src="/assets/img/signature-light.png" alt="– Hanne" class="sig">
+<div class="media"><button type="button" class="yt" data-id="D3wRrm44wKM" aria-label="Play Stay"><img src="https://i.ytimg.com/vi/D3wRrm44wKM/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 16 16"><path d="M5 3v10l8-5z" fill="#fff"/></svg></span></button></div>
+<div class="ic-wrap">
+<form class="ic-form ic-inline" data-ic="lapp" method="POST" action="/thanks/" autocomplete="on">
+<p class="ic-ask">Want the next one before anyone else?</p>
+<p class="hidden"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div class="ic-row"><label class="ic-email"><span class="hidden">Email</span><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><button type="submit" class="btn btn-pink">Yes, send it to me</button></div>
+<p class="fine">Every new song goes to the inner circle before release day. Only Hanne's music, never anything else. Unsubscribe any time.</p>
+<p class="ic-err" hidden>That didn't go through. Please try again, or write to <a href="mailto:bjornar@siwu.no">bjornar@siwu.no</a>.</p>
+</form>
+<div class="ic-done" hidden>
+<p class="ic-ask">You're in &#9825;</p>
+<p>The next new song lands in your inbox before it's anywhere else. Until then:</p>
+<div class="ic-row"><a href="https://open.spotify.com/artist/0bpp6ZhXQogfVnZHiWYNX0" class="btn btn-light" target="_blank" rel="noopener">Follow on Spotify</a><a href="https://www.instagram.com/hanneleland" class="btn btn-ghost" target="_blank" rel="noopener">Instagram</a></div>
 </div>
 </div>
-<script src="/assets/js/site.js?v=1797628772" defer></script>
+</div>
+</div>
+<script src="/assets/js/site.js?v=1798477568" defer></script>
 </body>
 </html>
