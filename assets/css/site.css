@@ -42,7 +42,8 @@ a{color:var(--paper)}a:hover{color:var(--pink-hi)}
 
 .letter{background:var(--paper);color:#1A1517;padding:96px 0}
 .letter .inner{display:grid;grid-template-columns:5fr 1fr 6fr;gap:32px;align-items:center}
-.letter img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.letter img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.letter-v[hidden]{display:none!important}
 .letter .eyebrow{color:var(--pink-dk)}
 .letter .big{margin:0 0 24px;font-family:var(--display);font-size:44px;line-height:1.1;text-transform:uppercase}
 .letter p{font-size:18px}
